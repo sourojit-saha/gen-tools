@@ -1,0 +1,554 @@
+/*
+ * Every rule is scoped under html.mdv. This file and themes.css are injected on any URL that
+ * looks like a Markdown file; the class is only added once the page has been rendered.
+ */
+
+html.mdv {
+  background: var(--mdv-bg);
+  scroll-padding-top: 16px;
+}
+
+html.mdv body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  background: var(--mdv-bg);
+  color: var(--mdv-fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+/* Toolbar */
+
+html.mdv .mdv-toolbar {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+html.mdv .mdv-toolbar:hover,
+html.mdv .mdv-toolbar:focus-within {
+  opacity: 1;
+}
+
+html.mdv .mdv-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--mdv-border);
+  border-radius: 6px;
+  background: var(--mdv-soft);
+  color: var(--mdv-fg);
+  font: 12px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+html.mdv .mdv-btn:hover {
+  border-color: var(--mdv-accent);
+}
+
+html.mdv select.mdv-btn {
+  padding-right: 4px;
+}
+
+html.mdv select.mdv-btn option {
+  background: var(--mdv-bg);
+  color: var(--mdv-fg);
+}
+
+/* Table of contents */
+
+html.mdv .mdv-toc {
+  display: none;
+  position: sticky;
+  top: 0;
+  flex: 0 0 270px;
+  box-sizing: border-box;
+  width: 270px;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 18px 12px 24px 18px;
+  border-right: 1px solid var(--mdv-border);
+  background: var(--mdv-soft);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+html.mdv.mdv-toc-open .mdv-toc {
+  display: block;
+}
+
+html.mdv .mdv-toc-title {
+  margin-bottom: 8px;
+  color: var(--mdv-mark, var(--mdv-muted));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html.mdv .mdv-toc a {
+  display: block;
+  padding: 3px 8px;
+  border-left: 2px solid transparent;
+  color: var(--mdv-fg);
+  text-decoration: none;
+}
+
+html.mdv .mdv-toc a:hover {
+  color: var(--mdv-link);
+}
+
+html.mdv .mdv-toc a.mdv-toc-active {
+  border-left-color: var(--mdv-accent);
+  color: var(--mdv-link);
+}
+
+html.mdv .mdv-toc .mdv-toc-l1 {
+  font-weight: 600;
+}
+
+html.mdv .mdv-toc .mdv-toc-l3 {
+  padding-left: 22px;
+}
+
+html.mdv .mdv-toc .mdv-toc-l4 {
+  padding-left: 36px;
+  color: var(--mdv-muted);
+}
+
+/* Document */
+
+html.mdv .mdv-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 40px 32px 80px;
+}
+
+html.mdv .mdv-content {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+html.mdv .mdv-content > :first-child {
+  margin-top: 0;
+}
+
+html.mdv .mdv-content h1,
+html.mdv .mdv-content h2,
+html.mdv .mdv-content h3,
+html.mdv .mdv-content h4,
+html.mdv .mdv-content h5,
+html.mdv .mdv-content h6 {
+  margin: 1.6em 0 0.6em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html.mdv .mdv-content h1 {
+  padding-bottom: 0.3em;
+  border-bottom: var(--mdv-rule, 1px) solid var(--mdv-border);
+  border-image: var(--mdv-stripe, none) 1;
+  font-size: 2em;
+}
+
+html.mdv .mdv-content h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--mdv-border);
+  font-size: 1.5em;
+}
+
+html.mdv .mdv-content h3 {
+  font-size: 1.25em;
+}
+
+html.mdv .mdv-content h4 {
+  font-size: 1em;
+}
+
+html.mdv .mdv-content h5 {
+  font-size: 0.875em;
+}
+
+html.mdv .mdv-content h6 {
+  color: var(--mdv-muted);
+  font-size: 0.85em;
+}
+
+html.mdv .mdv-anchor {
+  margin-left: 0.4em;
+  color: var(--mdv-muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+html.mdv .mdv-content :is(h1, h2, h3, h4, h5, h6):hover .mdv-anchor,
+html.mdv .mdv-anchor:focus {
+  opacity: 1;
+}
+
+html.mdv .mdv-content p,
+html.mdv .mdv-content ul,
+html.mdv .mdv-content ol,
+html.mdv .mdv-content dl,
+html.mdv .mdv-content blockquote,
+html.mdv .mdv-content pre,
+html.mdv .mdv-content .mdv-table-wrap,
+html.mdv .mdv-content details {
+  margin: 0 0 16px;
+}
+
+html.mdv .mdv-content a {
+  color: var(--mdv-link);
+  text-decoration: none;
+}
+
+html.mdv .mdv-content a:hover {
+  text-decoration: underline;
+}
+
+html.mdv .mdv-content img,
+html.mdv .mdv-content video {
+  max-width: 100%;
+  height: auto;
+}
+
+html.mdv .mdv-content ul,
+html.mdv .mdv-content ol {
+  padding-left: 2em;
+}
+
+html.mdv .mdv-content li + li {
+  margin-top: 0.25em;
+}
+
+html.mdv .mdv-content li > ul,
+html.mdv .mdv-content li > ol {
+  margin: 0.25em 0 0;
+}
+
+html.mdv .mdv-content li.mdv-task {
+  list-style: none;
+}
+
+html.mdv .mdv-content li.mdv-task > input {
+  margin: 0 0.5em 0 -1.5em;
+  vertical-align: middle;
+}
+
+html.mdv .mdv-content blockquote {
+  padding: 0 1em;
+  border-left: 4px solid var(--mdv-mark, var(--mdv-border));
+  color: var(--mdv-muted);
+}
+
+html.mdv .mdv-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+html.mdv .mdv-content hr {
+  height: var(--mdv-rule, 1px);
+  margin: 24px 0;
+  border: 0;
+  background: var(--mdv-stripe, var(--mdv-border));
+}
+
+html.mdv .mdv-content code,
+html.mdv .mdv-content kbd,
+html.mdv .mdv-content pre,
+html.mdv .mdv-raw {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+html.mdv .mdv-content code {
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: var(--mdv-soft);
+  font-size: 85%;
+}
+
+html.mdv .mdv-content kbd {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--mdv-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--mdv-soft);
+  font-size: 85%;
+}
+
+html.mdv .mdv-content pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--mdv-border);
+  border-radius: 6px;
+  background: var(--mdv-soft);
+  font-size: 85%;
+  line-height: 1.45;
+  white-space: pre;
+  word-wrap: normal;
+}
+
+html.mdv .mdv-content pre code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 100%;
+}
+
+html.mdv .mdv-table-wrap {
+  overflow-x: auto;
+}
+
+html.mdv .mdv-content table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html.mdv .mdv-content th,
+html.mdv .mdv-content td {
+  padding: 6px 13px;
+  border: 1px solid var(--mdv-border);
+}
+
+html.mdv .mdv-content th {
+  background: var(--mdv-soft);
+  font-weight: 600;
+}
+
+html.mdv .mdv-content tr:nth-child(2n) td {
+  background: var(--mdv-soft);
+}
+
+html.mdv .mdv-content summary {
+  cursor: pointer;
+}
+
+html.mdv .mdv-frontmatter {
+  color: var(--mdv-muted);
+  font-size: 14px;
+}
+
+html.mdv .mdv-frontmatter pre {
+  margin: 8px 0 0;
+}
+
+/* Math (KaTeX) and diagrams (Mermaid) */
+
+html.mdv .mdv-content div.mdv-math {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+html.mdv .mdv-content .mdv-math .katex-display {
+  margin: 0.4em 0;
+}
+
+html.mdv .mdv-content .mdv-math-error {
+  color: var(--mdv-hl-keyword);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 85%;
+}
+
+html.mdv .mdv-mermaid {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Laid out (Mermaid measures text in it) but never visible. */
+html.mdv .mdv-mermaid-frame {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1200px;
+  height: 800px;
+  border: 0;
+  visibility: hidden;
+}
+
+html.mdv .mdv-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+html.mdv .mdv-mermaid pre {
+  margin: 0;
+  text-align: left;
+}
+
+html.mdv .mdv-mermaid-message {
+  margin-bottom: 6px;
+  color: var(--mdv-hl-keyword);
+  font-size: 13px;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+/* Syntax highlighting (highlight.js token classes) */
+
+html.mdv .hljs-comment,
+html.mdv .hljs-quote {
+  color: var(--mdv-hl-comment);
+  font-style: italic;
+}
+
+html.mdv .hljs-keyword,
+html.mdv .hljs-selector-tag,
+html.mdv .hljs-doctag,
+html.mdv .hljs-template-tag,
+html.mdv .hljs-type {
+  color: var(--mdv-hl-keyword);
+}
+
+html.mdv .hljs-string,
+html.mdv .hljs-regexp,
+html.mdv .hljs-meta .hljs-string {
+  color: var(--mdv-hl-string);
+}
+
+html.mdv .hljs-number,
+html.mdv .hljs-literal,
+html.mdv .hljs-symbol,
+html.mdv .hljs-bullet {
+  color: var(--mdv-hl-number);
+}
+
+html.mdv .hljs-title,
+html.mdv .hljs-section,
+html.mdv .hljs-selector-id,
+html.mdv .hljs-selector-class {
+  color: var(--mdv-hl-title);
+}
+
+html.mdv .hljs-attr,
+html.mdv .hljs-attribute,
+html.mdv .hljs-variable,
+html.mdv .hljs-template-variable,
+html.mdv .hljs-meta,
+html.mdv .hljs-name {
+  color: var(--mdv-hl-attr);
+}
+
+html.mdv .hljs-built_in,
+html.mdv .hljs-params {
+  color: var(--mdv-hl-builtin);
+}
+
+html.mdv .hljs-addition {
+  background: var(--mdv-hl-add-bg);
+}
+
+html.mdv .hljs-deletion {
+  background: var(--mdv-hl-del-bg);
+}
+
+html.mdv .hljs-emphasis {
+  font-style: italic;
+}
+
+html.mdv .hljs-strong {
+  font-weight: 600;
+}
+
+/* Raw mode */
+
+html.mdv .mdv-raw {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 40px 32px 80px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+html.mdv.mdv-rawmode .mdv-raw {
+  display: block;
+}
+
+html.mdv.mdv-rawmode .mdv-main,
+html.mdv.mdv-rawmode .mdv-toc {
+  display: none;
+}
+
+/* Standalone viewer landing page */
+
+html.mdv .mdv-drop {
+  max-width: 560px;
+  margin: 15vh auto 0;
+  padding: 32px;
+  border: 2px dashed var(--mdv-border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+html.mdv .mdv-drop h1 {
+  margin: 0 0 8px;
+  font-size: 1.5em;
+}
+
+html.mdv .mdv-hint {
+  margin-bottom: 0;
+  color: var(--mdv-muted);
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Before any file is rendered the viewer page has no theme attribute yet. */
+  html.mdv:not([data-mdv-theme]) {
+    --mdv-bg: #0d1117;
+    --mdv-fg: #e6edf3;
+    --mdv-muted: #9198a1;
+    --mdv-border: #3d444d;
+    color-scheme: dark;
+  }
+}
+
+@media (max-width: 899px) {
+  html.mdv .mdv-toc {
+    position: fixed;
+    left: 0;
+    z-index: 20;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  html.mdv .mdv-main,
+  html.mdv .mdv-raw {
+    padding: 48px 16px 64px;
+  }
+}
+
+@media print {
+  /* Print what is on screen; without this a dark theme prints pale text on white paper. */
+  html.mdv {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  html.mdv .mdv-toolbar,
+  html.mdv .mdv-toc {
+    display: none !important;
+  }
+
+  html.mdv .mdv-main {
+    padding: 0;
+  }
+
+  html.mdv .mdv-content {
+    max-width: none;
+  }
+
+  html.mdv .mdv-content pre {
+    white-space: pre-wrap;
+  }
+}

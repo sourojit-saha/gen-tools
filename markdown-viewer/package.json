@@ -1,0 +1,12 @@
+{
+  "name": "markdown-viewer",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "package": "scripts/package.sh",
+    "vendor": "scripts/vendor.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

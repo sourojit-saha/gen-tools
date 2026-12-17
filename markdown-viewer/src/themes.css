@@ -1,0 +1,323 @@
+/*
+ * Color themes: one block of variables per theme id listed in THEMES in app.js. The first
+ * block is the Light theme and the default. Optional: --mdv-stripe (gradient under the
+ * title and in rules), --mdv-rule (its thickness), --mdv-mark (quote bar and sidebar label).
+ */
+
+html.mdv {
+  --mdv-bg: #ffffff;
+  --mdv-fg: #1f2328;
+  --mdv-muted: #59636e;
+  --mdv-border: #d1d9e0;
+  --mdv-soft: #f6f8fa;
+  --mdv-link: #0969da;
+  --mdv-accent: #0969da;
+  --mdv-hl-comment: #59636e;
+  --mdv-hl-keyword: #cf222e;
+  --mdv-hl-string: #0a3069;
+  --mdv-hl-number: #0550ae;
+  --mdv-hl-title: #6639ba;
+  --mdv-hl-attr: #0550ae;
+  --mdv-hl-builtin: #953800;
+  --mdv-hl-add-bg: #dafbe1;
+  --mdv-hl-del-bg: #ffebe9;
+  color-scheme: light;
+}
+
+html.mdv[data-mdv-theme="dark"] {
+  --mdv-bg: #0d1117;
+  --mdv-fg: #e6edf3;
+  --mdv-muted: #9198a1;
+  --mdv-border: #3d444d;
+  --mdv-soft: #161b22;
+  --mdv-link: #4493f8;
+  --mdv-accent: #4493f8;
+  --mdv-hl-comment: #9198a1;
+  --mdv-hl-keyword: #ff7b72;
+  --mdv-hl-string: #a5d6ff;
+  --mdv-hl-number: #79c0ff;
+  --mdv-hl-title: #d2a8ff;
+  --mdv-hl-attr: #79c0ff;
+  --mdv-hl-builtin: #ffa657;
+  --mdv-hl-add-bg: #12261e;
+  --mdv-hl-del-bg: #3c1618;
+  color-scheme: dark;
+}
+
+html.mdv[data-mdv-theme="dimmed"] {
+  --mdv-bg: #22272e;
+  --mdv-fg: #c5d1de;
+  --mdv-muted: #909dab;
+  --mdv-border: #444c56;
+  --mdv-soft: #2d333b;
+  --mdv-link: #539bf5;
+  --mdv-accent: #539bf5;
+  --mdv-hl-comment: #8691a0;
+  --mdv-hl-keyword: #f47067;
+  --mdv-hl-string: #96d0ff;
+  --mdv-hl-number: #6cb6ff;
+  --mdv-hl-title: #dcbdfb;
+  --mdv-hl-attr: #6cb6ff;
+  --mdv-hl-builtin: #f69d50;
+  --mdv-hl-add-bg: #26392e;
+  --mdv-hl-del-bg: #48272a;
+  color-scheme: dark;
+}
+
+html.mdv[data-mdv-theme="sepia"] {
+  --mdv-bg: #f4ecd8;
+  --mdv-fg: #433422;
+  --mdv-muted: #7d6a55;
+  --mdv-border: #d8c9a8;
+  --mdv-soft: #ebe0c6;
+  --mdv-link: #a84a14;
+  --mdv-accent: #a84a14;
+  --mdv-hl-comment: #8a7a66;
+  --mdv-hl-keyword: #a6392d;
+  --mdv-hl-string: #50672a;
+  --mdv-hl-number: #8a5a00;
+  --mdv-hl-title: #7a4a9a;
+  --mdv-hl-attr: #2f6f8f;
+  --mdv-hl-builtin: #9a5b13;
+  --mdv-hl-add-bg: #dfe8c4;
+  --mdv-hl-del-bg: #f3d3c4;
+  color-scheme: light;
+}
+
+html.mdv[data-mdv-theme="solarized-light"] {
+  --mdv-bg: #fdf6e3;
+  --mdv-fg: #586e75;
+  --mdv-muted: #839496;
+  --mdv-border: #d9d2b9;
+  --mdv-soft: #eee8d5;
+  --mdv-link: #268bd2;
+  --mdv-accent: #268bd2;
+  --mdv-hl-comment: #93a1a1;
+  --mdv-hl-keyword: #859900;
+  --mdv-hl-string: #2aa198;
+  --mdv-hl-number: #d33682;
+  --mdv-hl-title: #268bd2;
+  --mdv-hl-attr: #b58900;
+  --mdv-hl-builtin: #cb4b16;
+  --mdv-hl-add-bg: #e4ecc0;
+  --mdv-hl-del-bg: #f7d9cc;
+  color-scheme: light;
+}
+
+html.mdv[data-mdv-theme="solarized-dark"] {
+  --mdv-bg: #002b36;
+  --mdv-fg: #93a1a1;
+  --mdv-muted: #839496;
+  --mdv-border: #0f4a59;
+  --mdv-soft: #073642;
+  --mdv-link: #268bd2;
+  --mdv-accent: #268bd2;
+  --mdv-hl-comment: #657b83;
+  --mdv-hl-keyword: #859900;
+  --mdv-hl-string: #2aa198;
+  --mdv-hl-number: #d33682;
+  --mdv-hl-title: #268bd2;
+  --mdv-hl-attr: #b58900;
+  --mdv-hl-builtin: #cb4b16;
+  --mdv-hl-add-bg: #0b3d2c;
+  --mdv-hl-del-bg: #4a2227;
+  color-scheme: dark;
+}
+
+html.mdv[data-mdv-theme="nord"] {
+  --mdv-bg: #2e3440;
+  --mdv-fg: #d8dee9;
+  --mdv-muted: #9aa5b8;
+  --mdv-border: #4c566a;
+  --mdv-soft: #3b4252;
+  --mdv-link: #88c0d0;
+  --mdv-accent: #88c0d0;
+  --mdv-hl-comment: #7b88a1;
+  --mdv-hl-keyword: #81a1c1;
+  --mdv-hl-string: #a3be8c;
+  --mdv-hl-number: #b48ead;
+  --mdv-hl-title: #88c0d0;
+  --mdv-hl-attr: #8fbcbb;
+  --mdv-hl-builtin: #ebcb8b;
+  --mdv-hl-add-bg: #3d4a40;
+  --mdv-hl-del-bg: #4f3a40;
+  color-scheme: dark;
+}
+
+html.mdv[data-mdv-theme="dracula"] {
+  --mdv-bg: #282a36;
+  --mdv-fg: #f8f8f2;
+  --mdv-muted: #a4a9c4;
+  --mdv-border: #44475a;
+  --mdv-soft: #21222c;
+  --mdv-link: #8be9fd;
+  --mdv-accent: #bd93f9;
+  --mdv-hl-comment: #7b88b8;
+  --mdv-hl-keyword: #ff79c6;
+  --mdv-hl-string: #f1fa8c;
+  --mdv-hl-number: #bd93f9;
+  --mdv-hl-title: #50fa7b;
+  --mdv-hl-attr: #8be9fd;
+  --mdv-hl-builtin: #ffb86c;
+  --mdv-hl-add-bg: #2c4a38;
+  --mdv-hl-del-bg: #53303a;
+  color-scheme: dark;
+}
+
+html.mdv[data-mdv-theme="gruvbox"] {
+  --mdv-bg: #282828;
+  --mdv-fg: #ebdbb2;
+  --mdv-muted: #a89984;
+  --mdv-border: #504945;
+  --mdv-soft: #32302f;
+  --mdv-link: #83a598;
+  --mdv-accent: #fabd2f;
+  --mdv-hl-comment: #928374;
+  --mdv-hl-keyword: #fb4934;
+  --mdv-hl-string: #b8bb26;
+  --mdv-hl-number: #d3869b;
+  --mdv-hl-title: #8ec07c;
+  --mdv-hl-attr: #83a598;
+  --mdv-hl-builtin: #fabd2f;
+  --mdv-hl-add-bg: #32361a;
+  --mdv-hl-del-bg: #3c1f1e;
+  color-scheme: dark;
+}
+
+/* Dark forest green with pale green text. */
+html.mdv[data-mdv-theme="green"] {
+  --mdv-bg: #16291f;
+  --mdv-fg: #dbe9dc;
+  --mdv-muted: #93b09c;
+  --mdv-border: #325541;
+  --mdv-soft: #1d3528;
+  --mdv-link: #7fd69b;
+  --mdv-accent: #4caf6e;
+  --mdv-hl-comment: #7a9a84;
+  --mdv-hl-keyword: #ff9e7a;
+  --mdv-hl-string: #e6d68a;
+  --mdv-hl-number: #d7a6f0;
+  --mdv-hl-title: #8fd3ff;
+  --mdv-hl-attr: #7fdbca;
+  --mdv-hl-builtin: #ffc66d;
+  --mdv-hl-add-bg: #1f4a2c;
+  --mdv-hl-del-bg: #4a2626;
+  color-scheme: dark;
+}
+
+/* Deep navy with pale blue text. */
+html.mdv[data-mdv-theme="blue"] {
+  --mdv-bg: #0f1b2d;
+  --mdv-fg: #d6e2f5;
+  --mdv-muted: #8ea3c2;
+  --mdv-border: #2a3f5f;
+  --mdv-soft: #16253d;
+  --mdv-link: #6cb6ff;
+  --mdv-accent: #4da3ff;
+  --mdv-hl-comment: #6f86a8;
+  --mdv-hl-keyword: #c792ea;
+  --mdv-hl-string: #a5e3a0;
+  --mdv-hl-number: #f78c6c;
+  --mdv-hl-title: #82aaff;
+  --mdv-hl-attr: #7fdbca;
+  --mdv-hl-builtin: #ffcb6b;
+  --mdv-hl-add-bg: #153a33;
+  --mdv-hl-del-bg: #47212c;
+  color-scheme: dark;
+}
+
+/* Chrome logo: red, yellow and green ring around a blue center, on white. */
+html.mdv[data-mdv-theme="chrome"] {
+  --mdv-bg: #ffffff;
+  --mdv-fg: #202124;
+  --mdv-muted: #5f6368;
+  --mdv-border: #dadce0;
+  --mdv-soft: #f1f3f4;
+  --mdv-link: #1a73e8;
+  --mdv-accent: #ea4335;
+  --mdv-hl-comment: #5f6368;
+  --mdv-hl-keyword: #d93025;
+  --mdv-hl-string: #188038;
+  --mdv-hl-number: #1a73e8;
+  --mdv-hl-title: #1967d2;
+  --mdv-hl-attr: #b06000;
+  --mdv-hl-builtin: #b06000;
+  --mdv-hl-add-bg: #e6f4ea;
+  --mdv-hl-del-bg: #fce8e6;
+  --mdv-stripe: linear-gradient(90deg, #ea4335 0 25%, #fbbc04 25% 50%, #34a853 50% 75%, #4285f4 75% 100%);
+  --mdv-rule: 4px;
+  --mdv-mark: var(--mdv-accent);
+  color-scheme: light;
+}
+
+/* Safari logo: blue compass face, white ticks, red needle. */
+html.mdv[data-mdv-theme="safari"] {
+  --mdv-bg: #f2f8ff;
+  --mdv-fg: #10233d;
+  --mdv-muted: #54698a;
+  --mdv-border: #c3daf5;
+  --mdv-soft: #e1eefc;
+  --mdv-link: #0a6cff;
+  --mdv-accent: #ff3b30;
+  --mdv-hl-comment: #7a8aa0;
+  --mdv-hl-keyword: #d70015;
+  --mdv-hl-string: #0f6fd1;
+  --mdv-hl-number: #b25000;
+  --mdv-hl-title: #0a52c7;
+  --mdv-hl-attr: #00809d;
+  --mdv-hl-builtin: #5b6f8f;
+  --mdv-hl-add-bg: #d3f0e0;
+  --mdv-hl-del-bg: #ffdcd9;
+  --mdv-stripe: linear-gradient(90deg, #19d7ff, #1e64f0 85%, #ff3b30 85% 100%);
+  --mdv-rule: 4px;
+  --mdv-mark: var(--mdv-accent);
+  color-scheme: light;
+}
+
+/* Edge logo: a wave running from deep blue through cyan to green. */
+html.mdv[data-mdv-theme="edge"] {
+  --mdv-bg: #0b2440;
+  --mdv-fg: #e3f1f5;
+  --mdv-muted: #8fb3c2;
+  --mdv-border: #1f4f78;
+  --mdv-soft: #11304f;
+  --mdv-link: #35c1f1;
+  --mdv-accent: #6be675;
+  --mdv-hl-comment: #6f97a8;
+  --mdv-hl-keyword: #35c1f1;
+  --mdv-hl-string: #7ee8a8;
+  --mdv-hl-number: #f2c97d;
+  --mdv-hl-title: #9fdcff;
+  --mdv-hl-attr: #6be675;
+  --mdv-hl-builtin: #ffb27a;
+  --mdv-hl-add-bg: #134236;
+  --mdv-hl-del-bg: #4a2430;
+  --mdv-stripe: linear-gradient(90deg, #0c59a4, #35c1f1 55%, #6be675);
+  --mdv-rule: 4px;
+  --mdv-mark: var(--mdv-accent);
+  color-scheme: dark;
+}
+
+/* Firefox logo: yellow-orange-red fox around a purple globe. */
+html.mdv[data-mdv-theme="firefox"] {
+  --mdv-bg: #20123a;
+  --mdv-fg: #fbf7ff;
+  --mdv-muted: #bcaedb;
+  --mdv-border: #4a2f7a;
+  --mdv-soft: #2b1a4c;
+  --mdv-link: #ff9a36;
+  --mdv-accent: #ff4f5e;
+  --mdv-hl-comment: #9584bd;
+  --mdv-hl-keyword: #ff7139;
+  --mdv-hl-string: #ffd567;
+  --mdv-hl-number: #c689ff;
+  --mdv-hl-title: #ffbd4f;
+  --mdv-hl-attr: #b99bff;
+  --mdv-hl-builtin: #ff6b78;
+  --mdv-hl-add-bg: #24402f;
+  --mdv-hl-del-bg: #5a1f35;
+  --mdv-stripe: linear-gradient(90deg, #fff36d, #ff9500 35%, #ff3647 70%, #9059ff);
+  --mdv-rule: 4px;
+  --mdv-mark: var(--mdv-accent);
+  color-scheme: dark;
+}

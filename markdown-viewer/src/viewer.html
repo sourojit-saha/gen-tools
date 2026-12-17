@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="mdv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown Viewer</title>
+    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <div class="mdv-drop">
+      <h1>Markdown Viewer</h1>
+      <p>Drop a Markdown file anywhere on this page, or choose one.</p>
+      <p><input id="mdv-file" type="file" accept=".md,.markdown,.mdown,.mkd,text/markdown,text/plain" /></p>
+      <p class="mdv-hint">
+        Images with relative paths cannot be shown here, because the browser does not give
+        this page access to the folder the file came from.
+      </p>
+    </div>
+    <script src="../vendor/marked.umd.js"></script>
+    <script src="../vendor/purify.min.js"></script>
+    <script src="../vendor/highlight.min.js"></script>
+    <script src="../vendor/katex/katex.min.js"></script>
+    <script src="app.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>
